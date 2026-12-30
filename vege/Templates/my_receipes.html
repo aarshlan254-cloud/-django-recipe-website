@@ -1,0 +1,81 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Recipes | RecipeHub{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">My Recipes</h2>
+            <p class="text-muted">Manage your delicious creations.</p>
+        </div>
+
+        <a href="{% url 'add_receipe' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Add Recipe
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for receipe in receipes %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card recipe-card border-0 shadow-sm h-100">
+
+                <img src="{{ receipe.receipe_image.url }}"
+                     class="card-img-top recipe-image">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold">{{ receipe.receipe_name }}</h5>
+
+                    <p class="text-muted">
+                        {{ receipe.receipe_description|truncatewords:15 }}
+                    </p>
+
+                    <div class="d-flex gap-2">
+
+                        <a href="{% url 'edit_receipe' receipe.id %}"
+                           class="btn btn-outline-success btn-sm">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'delete_receipe' receipe.id %}">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Delete this recipe?')">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="text-center py-5">
+            <h4>You haven't added any recipes yet!</h4>
+            <a href="{% url 'add_receipe' %}"
+               class="btn btn-success mt-3">
+                Create Your First Recipe
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

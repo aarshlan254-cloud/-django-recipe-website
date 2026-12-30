@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Recipe | RecipeHub{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="form-container">
+
+        <h2 class="fw-bold mb-2">Share Your Recipe</h2>
+        <p class="text-muted mb-4">
+            Add your favourite food to our community.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Recipe Name</label>
+                <input type="text" name="receipe_name"
+                       class="form-control"
+                       placeholder="Enter recipe name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Recipe Description</label>
+                <textarea name="receipe_description"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Describe your recipe..."
+                          required></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Recipe Image</label>
+                <input type="file" name="receipe_image"
+                       class="form-control"
+                       accept="image/*" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">
+                Publish Recipe
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

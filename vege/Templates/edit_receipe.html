@@ -1,0 +1,50 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Recipe | RecipeHub{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="form-container">
+
+        <h2 class="fw-bold mb-4">Edit Recipe</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Recipe Name</label>
+                <input type="text" name="receipe_name"
+                       value="{{ receipe.receipe_name }}"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="receipe_description"
+                          class="form-control"
+                          rows="5" required>{{ receipe.receipe_description }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Current Image</label>
+                <img src="{{ receipe.receipe_image.url }}"
+                     width="150" class="d-block rounded mb-3">
+                <input type="file" name="receipe_image"
+                       class="form-control" accept="image/*">
+            </div>
+
+            <button class="btn btn-success w-100">
+                Update Recipe
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
